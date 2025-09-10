@@ -1,0 +1,315 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!doctype html&gt;</p>
+<p class="p1">&lt;html lang="ko"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="utf-8" /&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width,initial-scale=1" /&gt;</p>
+<p class="p1">&lt;title&gt;Workout Tracker&lt;/title&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>:root{--bg:#000;--card:#fff;--text:#000;--muted:#7a7a7a;--green:#22c55e}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>html,body{height:100%}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>body{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>margin:0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:var(--bg);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>color:#fff;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>font-family:system-ui,-apple-system,Segoe UI,Roboto,'Noto Sans KR',sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>-webkit-font-smoothing:antialiased;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>-moz-osx-font-smoothing:grayscale;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display:flex;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>justify-content:center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:16px;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.wrap{width:100%;max-width:420px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>header{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.date{font-size:20px;font-weight:700;color:#fff}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.meta{font-size:12px;color:#cfcfcf}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>main{display:flex;flex-direction:column;gap:12px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.board{display:flex;flex-direction:column;gap:8px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.item{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display:flex;align-items:center;gap:12px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:var(--card);color:var(--text);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>padding:12px;border-radius:14px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>box-shadow:0 2px 6px rgba(0,0,0,0.25);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>transition:background .18s, color .18s, transform .12s;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.item.small{padding:10px;border-radius:12px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.left-check{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>width:34px;height:34px;border-radius:999px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>display:flex;align-items:center;justify-content:center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flex:0 0 34px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cursor:pointer;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.left-check.incomplete{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:#efefef;border:2px solid #bdbdbd;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.left-check.completed{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>background:var(--green);border:2px solid #1fa34a;color:#003000;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.left-check .tick{font-size:16px;line-height:1;display:block}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.txt{font-size:14px;line-height:1.25}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.txt .small{display:block;font-size:12px;color:#555;margin-top:6px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.muted{color:var(--muted)}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.muted-bg{background:#efefef;color:#7a7a7a}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>.empty{color:#cfcfcf;text-align:center;padding:10px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>footer{font-size:12px;color:#cfcfcf;margin-top:8px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>@media (max-width:420px){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.date{font-size:18px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.txt{font-size:13px}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="wrap" id="app"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="date" id="todayStr"&gt;YYYY/MM/DD&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="meta" id="weekInfo"&gt;주차: - | 요일: -&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;main&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="note" class="meta"&gt;모든 kg 표시는 &lt;strong&gt;추측입니다&lt;/strong&gt;.&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;section class="board" id="board"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Checklist items injected here --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/section&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="noWork" class="empty" style="display:none"&gt;오늘은 운동 없는 날&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;footer id="foot" class="meta"&gt;&lt;/footer&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/main&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">/* 설정: 1주차 월요일 = 2025-09-15 */</p>
+<p class="p1">const START_DATE = (()=&gt;{ const d=new Date(2025,8,15); d.setHours(0,0,0,0); return d })();</p>
+<p class="p2"><br></p>
+<p class="p1">/* 주차별 중량 표 (1..24) — 값은 이전 대화의 표에서 그대로 가져옴, 단위 포함(추측) */</p>
+<p class="p1">const weekWeights = [</p>
+<p class="p1"><span class="Apple-converted-space">  </span>null,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{shoulder:'6kg', lateral:'3kg', bench:'8kg', drow:'8kg', barOver:'15kg', barRow:'20kg'},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{shoulder:'6.5kg', lateral:'3.1kg', bench:'8.2kg', drow:'8.2kg', barOver:'15.5kg', barRow:'20.5kg'},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{shoulder:'6.8kg', lateral:'3.2kg', bench:'8.5kg', drow:'8.5kg', barOver:'16kg', barRow:'21kg'},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{shoulder:'5.5kg', lateral:'2.7kg', bench:'7kg', drow:'7kg', barOver:'13.5kg', barRow:'18kg'},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{shoulder:'6.8kg', lateral:'3.2kg', bench:'8.5kg', drow:'8.5kg', barOver:'16kg', barRow:'21kg'},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{shoulder:'7kg', lateral:'3.4kg', bench:'9kg', drow:'9kg', barOver:'16.5kg', barRow:'21.5kg'},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{shoulder:'7.2kg', lateral:'3.5kg', bench:'9.2kg', drow:'9.2kg', barOver:'17kg', barRow:'22kg'},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{shoulder:'6kg', lateral:'3kg', bench:'7.5kg', drow:'7.5kg', barOver:'14kg', barRow:'19kg'},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{shoulder:'7.2kg', lateral:'3.5kg', bench:'9.2kg', drow:'9.2kg', barOver:'17kg', barRow:'22kg'},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{shoulder:'7.5kg', lateral:'3.7kg', bench:'9.5kg', drow:'9.5kg', barOver:'17.5kg', barRow:'22.5kg'},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{shoulder:'7.8kg', lateral:'3.9kg', bench:'9.8kg', drow:'9.8kg', barOver:'18kg', barRow:'23kg'},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{shoulder:'6.8kg', lateral:'3.2kg', bench:'8kg', drow:'8kg', barOver:'15kg', barRow:'20kg'},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{shoulder:'7.8kg', lateral:'3.9kg', bench:'9.8kg', drow:'9.8kg', barOver:'18kg', barRow:'23kg'},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{shoulder:'8kg', lateral:'4kg', bench:'10kg', drow:'10kg', barOver:'18.5kg', barRow:'23.5kg'},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{shoulder:'8.2kg', lateral:'4.1kg', bench:'10.2kg', drow:'10.2kg', barOver:'19kg', barRow:'24kg'},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{shoulder:'7kg', lateral:'3.5kg', bench:'8.5kg', drow:'8.5kg', barOver:'15.5kg', barRow:'21kg'},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{shoulder:'8.2kg', lateral:'4.1kg', bench:'10.2kg', drow:'10.2kg', barOver:'19kg', barRow:'24kg'},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{shoulder:'8.5kg', lateral:'4.2kg', bench:'10.5kg', drow:'10.5kg', barOver:'19.5kg', barRow:'24.5kg'},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{shoulder:'8.8kg', lateral:'4.4kg', bench:'10.8kg', drow:'10.8kg', barOver:'20kg', barRow:'25kg'},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{shoulder:'7.5kg', lateral:'3.7kg', bench:'9kg', drow:'9kg', barOver:'16kg', barRow:'21kg'},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{shoulder:'8.8kg', lateral:'4.4kg', bench:'10.8kg', drow:'10.8kg', barOver:'20kg', barRow:'25kg'},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{shoulder:'9kg', lateral:'4.5kg', bench:'11kg', drow:'11kg', barOver:'20.5kg', barRow:'25.5kg'},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{shoulder:'9.3kg', lateral:'4.7kg', bench:'11.3kg', drow:'11.3kg', barOver:'21kg', barRow:'26kg'},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{shoulder:'8kg', lateral:'4kg', bench:'10kg', drow:'10kg', barOver:'17kg', barRow:'22kg'}</p>
+<p class="p1">];</p>
+<p class="p2"><br></p>
+<p class="p1">/* 주별 템플릿(요일별) — 'weightKey'가 있으면 weekWeights에서 가져옴.</p>
+<p class="p1"><span class="Apple-converted-space">   </span>bodyweight 항목은 fixed 사용. 일부 운동(예: 업라이트 로우, 프론트 레이즈)은 근사(fallback)를 사용. */</p>
+<p class="p1">const plansByDay = {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>1: [ // Monday (1)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{name:'덤벨 숄더프레스', weightKey:'shoulder', sets:4, reps:'10–12', rest:'90초'},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{name:'사이드 레터럴 레이즈', weightKey:'lateral', sets:4, reps:'12–15', rest:'60초'},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{name:'바벨 업라이트 로우', weightKey:'barOver', sets:3, reps:'10–12', rest:'90초'}, // fallback to barOver</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{name:'푸시업(어깨 넓게)', weightFixed:'체중', sets:3, reps:'12–15', rest:'60초'},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{name:'플랭크', weightFixed:'체중', sets:3, reps:'30–60초', rest:'60초'}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>3: [ // Wednesday</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{name:'인클라인 푸시업', weightFixed:'체중', sets:4, reps:'12–15', rest:'60초'},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{name:'덤벨 벤치프레스', weightKey:'bench', sets:4, reps:'10–12', rest:'90초'},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{name:'덤벨 플라이', weightFixed:'초기 4kg (추측)', sets:3, reps:'12–15', rest:'60초'},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{name:'사이드 레터럴 레이즈', weightKey:'lateral', sets:4, reps:'12–15', rest:'60초'},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{name:'슈퍼맨', weightFixed:'체중', sets:3, reps:'12–15', rest:'60초'}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>5: [ // Friday</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{name:'바벨 오버헤드 프레스', weightKey:'barOver', sets:4, reps:'8–10', rest:'90초'},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{name:'덤벨 프론트 레이즈', weightKey:'lateral', sets:3, reps:'12–15', rest:'60초'}, // approx = lateral</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{name:'사이드 레터럴 레이즈', weightKey:'lateral', sets:4, reps:'12–15', rest:'60초'},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{name:'딥스(벤치 딥스)', weightFixed:'체중', sets:3, reps:'10–12', rest:'90초'},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{name:'사이드 플랭크 변형', weightFixed:'체중', sets:3, reps:'30–40초', rest:'60초'}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>],</p>
+<p class="p1"><span class="Apple-converted-space">  </span>0: [ // Sunday (0)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{name:'풀업(밴드 보조 가능)', weightFixed:'체중/밴드', sets:4, reps:'6–10', rest:'90초'},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{name:'덤벨 로우', weightKey:'drow', sets:4, reps:'10–12', rest:'90초'},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{name:'바벨 로우', weightKey:'barRow', sets:3, reps:'10–12', rest:'90초'},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{name:'사이드 레터럴 레이즈', weightKey:'lateral', sets:4, reps:'12–15', rest:'60초'},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{name:'푸시업(일반)', weightFixed:'체중', sets:3, reps:'12–15', rest:'60초'}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>]</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">/* 유틸 */</p>
+<p class="p1">function formatYMD(d){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const y=d.getFullYear();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const m=(d.getMonth()+1).toString().padStart(2,'0');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const day=d.getDate().toString().padStart(2,'0');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return `${y}/${m}/${day}`;</p>
+<p class="p1">}</p>
+<p class="p1">function clampWeek(n){ if(n&lt;1) return 1; if(n&gt;24) return 24; return n }</p>
+<p class="p2"><br></p>
+<p class="p1">/* 날짜 및 주차 계산 */</p>
+<p class="p1">function computeWeekNumber(today){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const msPerDay = 24*60*60*1000;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const a = new Date(today); a.setHours(0,0,0,0);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const b = new Date(START_DATE); b.setHours(0,0,0,0);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const diffDays = Math.floor((a - b)/msPerDay);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const wk = Math.floor(diffDays/7) + 1;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return {wk, diffDays};</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* 로컬스토리지 키 (날짜별 저장) */</p>
+<p class="p1">function storageKeyFor(dateStr){ return 'workout_'+dateStr.replace(/\//g,'-') }</p>
+<p class="p2"><br></p>
+<p class="p1">/* 렌더링 */</p>
+<p class="p1">(function init(){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const now = new Date();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const todayStr = formatYMD(now);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('todayStr').textContent = todayStr;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const dayNum = now.getDay(); // 0 Sun,1 Mon,...</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const dayNames = ['일요일','월요일','화요일','수요일','목요일','금요일','토요일'];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const {wk, diffDays} = computeWeekNumber(now);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const inRange = (wk&gt;=1 &amp;&amp; wk&lt;=24 &amp;&amp; diffDays&gt;=0);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const weekText = `주차: ${wk} ${ inRange ? '' : '(스케줄 범위 외 또는 시작일 이전)' } | 요일: ${dayNames[dayNum]}`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('weekInfo').textContent = weekText;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const plan = plansByDay[dayNum] || [];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const board = document.getElementById('board');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const noWork = document.getElementById('noWork');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const foot = document.getElementById('foot');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(plan.length === 0){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>board.style.display='none';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>noWork.style.display='block';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>foot.textContent = '운동요일은 월/수/금/일 입니다.';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>board.style.display='flex';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>noWork.style.display='none';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* 오늘 주차 사용: 클램프(1..24) — 값 범위를 벗어나면 가장 가까운 주차 값을 사용(표를 적용하기 위함) */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const weekIndex = clampWeek(wk);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>/* 기존 체크 상태 불러오기 */</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const key = storageKeyFor(todayStr);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let saved = localStorage.getItem(key);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let state = [];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(saved){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>try{ state = JSON.parse(saved) }catch(e){ state = [] }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!state || state.length !== plan.length){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 초기 상태 생성</p>
+<p class="p1"><span class="Apple-converted-space">    </span>state = plan.map((ex,i)=&gt;({</p>
+<p class="p1"><span class="Apple-converted-space">      </span>id:i,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>name:ex.name,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>weight: ex.weightFixed ? ex.weightFixed : (weekWeights[weekIndex][ex.weightKey] || ex.weightFixed || '-'),</p>
+<p class="p1"><span class="Apple-converted-space">      </span>sets: ex.sets,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>reps: ex.reps,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>rest: ex.rest,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>completed: false</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// 만약 저장된 배열 있으면 merge completed flags</p>
+<p class="p1"><span class="Apple-converted-space">    </span>try{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const parsed = JSON.parse(localStorage.getItem(key) || '[]');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if(Array.isArray(parsed) &amp;&amp; parsed.length===plan.length){</p>
+<p class="p1"><span class="Apple-converted-space">        </span>parsed.forEach((p,i)=&gt;{ if(p &amp;&amp; p.completed) state[i].completed = true });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// reorder so completed items are at bottom but maintain original order otherwise</p>
+<p class="p1"><span class="Apple-converted-space">        </span>state = reorderByCompleted(state);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}catch(e){}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>localStorage.setItem(key, JSON.stringify(state));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderList(board, state, key);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>foot.textContent = `시작일: 2025/09/15 | 현재 적용 주차(표 기준): ${weekIndex}주차`;</p>
+<p class="p1">})();</p>
+<p class="p2"><br></p>
+<p class="p1">/* 재정렬: incomplete first, then completed in order they were completed (we'll push to end on toggle) */</p>
+<p class="p1">function reorderByCompleted(arr){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const incomplete = arr.filter(x=&gt;!x.completed);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const completed = arr.filter(x=&gt;x.completed);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return [...incomplete, ...completed];</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function renderList(container, items, storageKey){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>container.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>items.forEach((it, idx)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const el = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>el.className = 'item' + (it.completed ? ' muted-bg' : '');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// left check</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const left = document.createElement('button');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>left.className = 'left-check ' + (it.completed ? 'completed' : 'incomplete');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>left.setAttribute('aria-checked', it.completed ? 'true':'false');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>left.onclick = () =&gt; toggleComplete(idx, storageKey);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>left.innerHTML = `&lt;span class="tick"&gt;${it.completed ? '✓' : ''}&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// text</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const txt = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>txt.className = 'txt';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>txt.innerHTML = `&lt;strong&gt;${it.name}&lt;/strong&gt;&lt;span class="small"&gt;${it.weight} / ${it.sets}세트 / ${it.rest}&lt;/span&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(it.completed){ txt.classList.add('muted'); txt.querySelector('.small').classList.add('muted') }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>el.appendChild(left);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>el.appendChild(txt);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>container.appendChild(el);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* 토글 처리: 클릭 시 completed=true, 텍스트 회색, 체크 초록, 항목을 리스트 최하단으로 이동, 상태 저장 */</p>
+<p class="p1">function toggleComplete(clickedIndex, storageKey){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const raw = localStorage.getItem(storageKey);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!raw) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let state;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>try{ state = JSON.parse(raw) }catch(e){ return }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!Array.isArray(state)) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// find the item in current ordering</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// clickedIndex represents index in rendered order. We'll flip that element's completed flag and then reorder</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const target = state[clickedIndex];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!target) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// If already completed, do nothing OR allow uncheck? Requirement says click to mark completed. We'll allow toggle (uncheck returns to top).</p>
+<p class="p1"><span class="Apple-converted-space">  </span>target.completed = !target.completed;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// When marking completed true: move to bottom (push); when false: move to top of incomplete block</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const newState = reorderByCompleted(state);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// If target was just toggled to completed, ensure it's placed at the end (preserve order)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(target.completed){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// move last occurrence of target to end</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const idx = newState.findIndex(x=&gt;x.name===target.name &amp;&amp; x.sets===target.sets &amp;&amp; x.weight===target.weight);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(idx&gt;-1){</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const [item] = newState.splice(idx,1);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>newState.push(item);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// moved to top of incomplete block automatically by reorderByCompleted</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>localStorage.setItem(storageKey, JSON.stringify(newState));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>renderList(document.getElementById('board'), newState, storageKey);</p>
+<p class="p1">}</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
